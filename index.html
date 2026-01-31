@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>❤️ TE AMO ❤️</title>
+
+<style>
+    body {
+        background-color: #000;
+        color: white;
+        font-family: monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+    }
+
+    .contenedor {
+        white-space: pre;
+        font-size: 18px;
+    }
+
+    .hora {
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+
+    .mensaje {
+        color: #ff4d6d;
+        font-size: 22px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="hora" id="hora"></div>
+    <div id="corazon">♥</div>
+    <div class="mensaje" id="mensaje"></div>
+</div>
+
+<script>
+let ultimoMinuto = null;
+
+function obtenerHoraEnsenada() {
+    return new Date().toLocaleString("en-US", {
+        timeZone: "America/Los_Angeles",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+}
+
+function corazonGrande() {
+    return `
+      ❤️❤️      ❤️❤️
+   ❤️❤️❤️❤️  ❤️❤️❤️❤️
+ ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+ ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+   ❤️❤️❤️❤️❤️❤️❤️❤️
+      ❤️❤️❤️❤️❤️❤️
+         ❤️❤️❤️❤️
+            ❤️❤️
+              ❤️
+`;
+}
+
+function actualizar() {
+    const ahoraZona = new Date().toLocaleString("en-US", {
+        timeZone: "America/Los_Angeles"
+    });
+    const fecha = new Date(ahoraZona);
+    const minutoActual = fecha.getMinutes();
+
+    document.getElementById("hora").textContent =
+        `❤️ TE AMO ❤️ : ${obtenerHoraEnsenada()}`;
+
+    if (ultimoMinuto !== null && minutoActual !== ultimoMinuto) {
+        document.getElementById("corazon").textContent = corazonGrande();
+        document.getElementById("mensaje").textContent = "💌 Te amo";
+    } else {
+        document.getElementById("corazon").textContent = "♥";
+        document.getElementById("mensaje").textContent = "";
+    }
+
+    ultimoMinuto = minutoActual;
+}
+
+setInterval(actualizar, 1000);
+actualizar();
+</script>
+
+</body>
+</html>
